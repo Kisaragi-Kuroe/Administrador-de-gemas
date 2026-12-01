@@ -472,6 +472,47 @@ document.querySelectorAll("[data-delta]").forEach(
 			render();
 		}),
 );
+
+// Ajuste personalizado de PGA
+
+$("customDelta").addEventListener("keydown", (e) => {
+
+    if (e.key !== "Enter") return;
+
+    e.preventDefault();
+
+    const field = $("customDelta");
+    const value = field.value.trim();
+
+    // Comprobar que sea un número entero válido
+    if (!/^[+-]?\d+$/.test(value)) {
+        alert("Introduce un número positivo o negativo.");
+        return;
+    }
+
+    const delta = Number(value);
+
+    if (!Number.isSafeInteger(delta)) {
+        alert("Introduce un número válido.");
+        return;
+    }
+
+    let a = current();
+    let old = a.pga;
+
+    // Aplicar modificación respetando los límites
+    a.pga = int(a.pga + delta, 0, a.max);
+
+    // Registrar modificación en el historial
+    log("Ajuste PGA: " + old + " → " + a.pga);
+
+    // Limpiar el campo
+    field.value = "";
+
+    // Actualizar la gema y guardar los cambios
+    render();
+});
+
 $("purify").onclick = () => {
 	let a = current(),
 		i = a.seeds[a.selectedSeed]

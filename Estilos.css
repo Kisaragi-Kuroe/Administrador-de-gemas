@@ -264,9 +264,10 @@ footer {
 }
 
 .quick {
-	display: grid;
-	grid-template-columns: repeat(6, minmax(0, 1fr));
-	gap: 4px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr 1fr 1fr;
+    gap: 4px;
+    align-items: center;
 }
 
 .quick button {
@@ -401,4 +402,33 @@ footer {
 .panel > .row {
     align-items: center;
     margin-bottom: 10px;
+}
+
+.quick button,
+#customDelta {
+    height: 38px;
+    min-width: 0;
+    margin: 0;
+    padding: 8px 2px;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+#customDelta {
+    width: 100%;
+    text-align: center;
+    background: #202b40;
+    border: 1px solid #43516b;
+    border-radius: 8px;
+    color: inherit;
+    outline: none;
+}
+
+#customDelta::placeholder {
+    color: #aebbd2;
+}
+
+#customDelta:focus {
+    border-color: #e4d2a3;
+    box-shadow: 0 0 6px rgba(228, 210, 163, 0.2);
 }
