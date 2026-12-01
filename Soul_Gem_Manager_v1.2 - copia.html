@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+    <title>Soul Gem Manager</title>
+
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="Estilos.css" />
+</head>
+
+<body>
+    <main>
+        <header>
+            <small>ARCHIVO DE CONTRATOS MÁGICOS</small>
+
+            <img src="logo.png" alt="Soul Gem Manager" class="logo" />
+
+            <small>Administrador de Gemas del Alma</small>
+        </header>
+        <div class="panel">
+            <div class="row">
+                <select id="profiles" aria-label="Personaje"></select><button id="newProfile">Nuevo
+                    personaje</button><button id="deleteProfile">Eliminar personaje</button>
+            </div>
+            <div class="row">
+                <button id="export">Exportar copia JSON</button><button id="import">Importar copia JSON</button><input
+                    type="file" id="file" accept=".json" hidden />
+            </div>
+            <div id="saveStatus" class="muted"></div>
+        </div>
+        <div class="layout">
+            <section>
+                <div class="panel hero">
+                    <small>GEMA DEL ALMA</small>
+                    <h2 id="heroName"></h2>
+                    <svg id="gem" viewBox="0 0 180 160">
+                        <defs>
+                            <radialGradient id="gradient" cx="45%" cy="39%" r="85%">
+
+                                <stop offset="0%" stop-color="#ffffff" />
+
+                                <stop offset="12%" stop-color="#e8f7ff" />
+
+                                <stop id="mid" offset="45%" stop-color="#398ce8" />
+
+                                <stop id="gemDeep" offset="75%" stop-color="#398ce8" />
+
+                                <stop offset="100%" stop-color="#080b1c" />
+
+                            </radialGradient>
+                            <radialGradient id="halo">
+                                <stop id="haloColor" offset="0%" stop-opacity=".5" />
+                                <stop offset="100%" stop-opacity="0" />
+                            </radialGradient>
+                            <clipPath id="clip">
+                                <path id="clipShape" fill-rule="evenodd" clip-rule="evenodd" />
+                            </clipPath>
+                        </defs>
+                        <circle id="glow" cx="90" cy="80" r="78" fill="url(#halo)" />
+                        <circle cx="90" cy="80" r="67" fill="none" stroke="#b9a575" stroke-dasharray="2 5" />
+                        <circle cx="90" cy="80" r="61" fill="none" stroke="#b9a575" stroke-width=".5" />
+                        <g transform="translate(40 24)">
+                            <path id="shapePath" fill="url(#gradient)" fill-rule="evenodd" stroke="#d4bd89"
+                                stroke-width="2.4" stroke-linejoin="round" />
+                            <g id="romboFacets" clip-path="url(#clip)" style="display: none" pointer-events="none">
+
+                                <!-- Faceta superior izquierda -->
+                                <path d="M50 4 L15 56 L31 56 L50 28 Z" fill="white" opacity=".24" />
+
+                                <!-- Faceta superior derecha -->
+                                <path d="M50 4 L85 56 L69 56 L50 28 Z" fill="black" opacity=".35" />
+
+                                <!-- Faceta inferior izquierda -->
+                                <path d="M15 56 L50 108 L50 84 L31 56 Z" fill="black" opacity=".45" />
+
+                                <!-- Faceta inferior derecha -->
+                                <path d="M85 56 L50 108 L50 84 L69 56 Z" fill="black" opacity=".70" />
+
+                                <!-- Cara central -->
+                                <path d="M50 28 L69 56 L50 84 L31 56 Z" fill="white" opacity=".20" />
+
+                            </g>
+                            <g id="gemLight" clip-path="url(#clip)">
+                                <ellipse cx="34" cy="30" rx="8" ry="16" fill="white" opacity=".45"
+                                    transform="rotate(25 34 30)" />
+                            </g>
+
+                            <rect id="shadow" width="100" height="0" fill="#100e17" opacity=".96"
+                                clip-path="url(#clip)" />
+                            <path id="detail" clip-path="url(#clip)" fill="none" stroke="#f3dfb1" stroke-width="0.8"
+                                stroke-linecap="round" stroke-linejoin="round" opacity=".65" />
+                        </g>
+                        <g id="sparkles">
+
+                            <g transform="translate(44 35)">
+                                <path class="sparkle" d="M0 -6 Q1 -1 6 0 Q1 1 0 6
+                 Q-1 1 -6 0 Q-1 -1 0 -6 Z" />
+                            </g>
+
+                            <g transform="translate(138 48)">
+                                <path class="sparkle" d="M0 -8 Q1 -1 8 0 Q1 1 0 8
+                 Q-1 1 -8 0 Q-1 -1 0 -8 Z" />
+                            </g>
+
+                            <g transform="translate(29 89)">
+                                <path class="sparkle" d="M0 -5 Q1 -1 5 0 Q1 1 0 5
+                 Q-1 1 -5 0 Q-1 -1 0 -5 Z" />
+                            </g>
+
+                            <g transform="translate(148 101)">
+                                <path class="sparkle" d="M0 -7 Q1 -1 7 0 Q1 1 0 7
+                 Q-1 1 -7 0 Q-1 -1 0 -7 Z" />
+                            </g>
+
+                            <g transform="translate(57 132)">
+                                <path class="sparkle" d="M0 -6 Q1 -1 6 0 Q1 1 0 6
+                 Q-1 1 -6 0 Q-1 -1 0 -6 Z" />
+                            </g>
+
+                            <g transform="translate(115 21)">
+                                <path class="sparkle" d="M0 -5 Q1 -1 5 0 Q1 1 0 5
+                 Q-1 1 -5 0 Q-1 -1 0 -5 Z" />
+                            </g>
+
+                        </g>
+                    </svg>
+                    <div id="amount"></div>
+                    <div class="bar">
+                        <div id="fill"></div>
+                    </div>
+                    <div id="status"></div>
+                    <p class="quick">
+                        <button data-delta="-15">-15</button><button data-delta="-10">-10</button><button
+                            data-delta="-5">-5</button><button data-delta="5">+5</button><button
+                            data-delta="10">+10</button><button data-delta="15">+15</button>
+                    </p>
+                    <button class="primary" id="purify">
+                        Purificar con Grief Seed
+                    </button>
+                    <p class="muted">
+                        Consume un uso de la Grief Seed seleccionada (o la primera
+                        disponible). No restaura usos de habilidades.
+                    </p>
+                </div>
+                <div class="panel">
+                    <h2>Personalización</h2>
+                    <label>Nombre<input id="name" /></label><label>Deseo<textarea id="wish"
+                            rows="2"></textarea></label><label>Capacidad máxima (PGA)<input id="max" type="number"
+                            min="1" max="99999" /></label><label>Forma<select id="shape"></select></label><label>Paleta
+                        de colores</label>
+                    <div class="palette" id="palette"></div>
+                    <label>Color personalizado<input id="color" type="color" /></label>
+                </div>
+            </section>
+            <section>
+                <div class="panel">
+                    <h2>Habilidades mágicas</h2>
+                    <div id="skills"></div>
+                    <button id="rest">Descanso largo · restaurar usos</button>
+                    <p class="muted">El descanso no purifica la gema.</p>
+                </div>
+                <div class="panel">
+                    <h2 id="formTitle">Añadir habilidad</h2>
+                    <form id="skillForm">
+                        <label>Nombre<input id="skillName" required /></label>
+                        <div class="row">
+                            <label>Coste PGA<input id="cost" type="number" min="0" max="99999" value="2"
+                                    required /></label><label>Usos por descanso (0 = ilimitados)<input id="limit"
+                                    type="number" min="0" max="999" value="0" required /></label>
+                        </div>
+                        <label>Descripción<textarea id="description" rows="3"></textarea>
+                        </label>
+                        <div class="row">
+                            <button class="primary" type="submit">Guardar habilidad</button><button type="button"
+                                id="cancelEdit">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="panel">
+                    <h2>Historial</h2>
+                    <div id="log"></div>
+                    <button id="clearLog">Limpiar historial</button>
+                </div>
+                <div class="panel">
+                    <h2>Inventario de Grief Seeds</h2>
+                    <p class="muted">
+                        9 espacios · 2 usos por semilla. Selecciona una para purificar.
+                    </p>
+                    <div class="seedGrid" id="seeds"></div>
+                </div>
+            </section>
+        </div>
+        <footer>
+            Herramienta de campaña no oficial · Funciona sin conexión · Guarda
+            copias JSON periódicamente
+        </footer>
+    </main>
+    <script src="Scripts.js"></script>
+</body>
+
+</html>
