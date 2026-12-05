@@ -62,7 +62,7 @@
                         <circle id="glow" cx="90" cy="80" r="78" fill="url(#halo)" />
                         <circle cx="90" cy="80" r="67" fill="none" stroke="#b9a575" stroke-dasharray="2 5" />
                         <circle cx="90" cy="80" r="61" fill="none" stroke="#b9a575" stroke-width=".5" />
-                        <g transform="translate(40 24)">
+                        <g id="soulGemBody" transform="translate(40 24)">
                             <path id="shapePath" fill="url(#gradient)" fill-rule="evenodd" stroke="#d4bd89"
                                 stroke-width="2.4" stroke-linejoin="round" />
                             <g id="romboFacets" clip-path="url(#clip)" style="display: none" pointer-events="none">
@@ -126,6 +126,10 @@
                             </g>
 
                         </g>
+                        <image id="griefSeedForm" href="grief_seed.png" x="30" y="15" width="120" height="130"
+                            preserveAspectRatio="xMidYMid meet" style="display: none;" />
+                        <g id="purificationParticles" pointer-events="none">
+                        </g>
                     </svg>
                     <div id="amount"></div>
                     <div class="bar">
@@ -134,23 +138,18 @@
                     <div id="status"></div>
                     <p class="quick">
 
-    <button data-delta="-10">-10</button>
+                        <button data-delta="-10">-10</button>
 
-    <button data-delta="-5">-5</button>
+                        <button data-delta="-5">-5</button>
 
-    <input
-        id="customDelta"
-        type="text"
-        placeholder="+/- PGA"
-        autocomplete="off"
-        aria-label="Ajuste personalizado de PGA"
-    />
+                        <input id="customDelta" type="text" placeholder="+/- PGA" autocomplete="off"
+                            aria-label="Ajuste personalizado de PGA" />
 
-    <button data-delta="5">+5</button>
+                        <button data-delta="5">+5</button>
 
-    <button data-delta="10">+10</button>
+                        <button data-delta="10">+10</button>
 
-</p>
+                    </p>
                     <button class="primary" id="purify">
                         Purificar con Grief Seed
                     </button>

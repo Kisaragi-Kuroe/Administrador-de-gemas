@@ -1,0 +1,173 @@
+{
+  "profiles": [
+    {
+      "id": "mx9t68w7fc3bbzis1up",
+      "name": "Makoto Yuki",
+      "wish": "Quiero descubrir una razón para seguir viviendo",
+      "max": 20,
+      "pga": 20,
+      "shape": "Mariposa",
+      "color": "#398ce8",
+      "skills": [
+        {
+          "id": "mx9t68w7cy10bs29lrd",
+          "name": "Resonancia del alma",
+          "cost": 1,
+          "limit": 0,
+          "used": 0,
+          "description": ""
+        },
+        {
+          "id": "mx9t68w7k9ofazputzn",
+          "name": "Vínculo social",
+          "cost": 2,
+          "limit": 0,
+          "used": 0,
+          "description": ""
+        },
+        {
+          "id": "mx9t68w7um3xe0mduj",
+          "name": "Wild Card",
+          "cost": 4,
+          "limit": 0,
+          "used": 0,
+          "description": ""
+        },
+        {
+          "id": "mx9t68w7wepg94dvmv",
+          "name": "Un motivo para luchar",
+          "cost": 3,
+          "limit": 0,
+          "used": 0,
+          "description": ""
+        },
+        {
+          "id": "mx9t68w70hn5gdmq5dro",
+          "name": "One More",
+          "cost": 2,
+          "limit": 0,
+          "used": 0,
+          "description": ""
+        },
+        {
+          "id": "mx9t68w7wd9fknlf68",
+          "name": "Orpheus",
+          "cost": 3,
+          "limit": 0,
+          "used": 0,
+          "description": ""
+        },
+        {
+          "id": "mx9t68w7qvv0716p0w",
+          "name": "Thanatos",
+          "cost": 5,
+          "limit": 1,
+          "used": 0,
+          "description": ""
+        },
+        {
+          "id": "mx9t68w7ycxm7t7u7yc",
+          "name": "Mariposa del destino",
+          "cost": 2,
+          "limit": 0,
+          "used": 0,
+          "description": ""
+        },
+        {
+          "id": "mx9t68w7zb4iwwhnx3r",
+          "name": "Instinto de supervivencia",
+          "cost": 2,
+          "limit": 0,
+          "used": 0,
+          "description": ""
+        },
+        {
+          "id": "mx9t68w7aceguviw54",
+          "name": "Todavía tengo cosas por hacer",
+          "cost": 5,
+          "limit": 1,
+          "used": 0,
+          "description": ""
+        },
+        {
+          "id": "mx9t68w7jr8tmfzd4kj",
+          "name": "El Arcano del Universo",
+          "cost": 8,
+          "limit": 1,
+          "used": 0,
+          "description": ""
+        }
+      ],
+      "log": [],
+      "seeds": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "selectedSeed": null
+    },
+    {
+      "id": "mx9t737ts7wlq2liiwh",
+      "name": "Meryphilia",
+      "wish": "El deseo del conocimiento",
+      "max": 100,
+      "pga": 100,
+      "shape": "Corona",
+      "color": "#8654d9",
+      "skills": [
+        {
+          "id": "mx9vlnmyul0yzdpirz",
+          "name": "Aprendizaje Acelerado — ◆",
+          "cost": 5,
+          "limit": 0,
+          "description": "Tu deseo te permite comprender en cuestión de minutos conocimientos que otras personas tardarían horas en asimilar.\n\nEscoge una habilidad basada en Inteligencia, Sabiduría o una herramienta con la que no seas competente. Debes haber tenido acceso a material de estudio, instrucciones o una demostración relacionada con ella.\n\nDurante la duración de esta habilidad, obtienes competencia temporal con la habilidad o herramienta seleccionada.\n\nSolo puedes mantener una competencia adquirida mediante esta habilidad a la vez.\n\nEscalado:\nNivel 5: la duración aumenta a 8 horas.\nNivel 11: puedes mantener dos competencias simultáneamente, pagando el coste de cada una.\nNivel 17: la duración aumenta a 24 horas.",
+          "used": 0
+        },
+        {
+          "id": "mx9vrm65d6wdua473e",
+          "name": "Imitación Marcial — ◆◆",
+          "cost": 10,
+          "limit": 0,
+          "description": "Tu Soul Gem analiza una técnica física que hayas presenciado y adapta tus movimientos para reproducir sus principios. Gastando 10 puntos de gema del alma obtienes los beneficios de una de estas técnicas durante 1 minuto. Puedes elegir más opciones gastando más puntos. No se puede volver a elegir la misma opción hasta que se termine su efecto.\n\nTécnica del Guerrero:\n\nUna vez durante cada uno de tus turnos, cuando impactas con un golpe sin armas o arma de monje, puedes infligir un dado extra del que hayas usado durante el ataque.\n\nTécnica del Defensor:\n\nObtienes +2 a tu CA mientras no estés incapacitada.\n\nTécnica del Acróbata:\n\nTu velocidad aumenta 15 pies y tienes ventaja en pruebas de Acrobacias.\n\nTécnica del Cazador:\n\nUna vez durante cada uno de tus turnos, puedes añadir 3d4 a una tirada de ataque cuerpo a cuerpo o arma de distancia antes de conocer su resultado a una criatura que puedas ver a 30 pies. (Puedes tambien usarlo en ti mismo).\n\nTécnica del Luchador:\n\nObtienes ventaja en pruebas de Atletismo para agarrar o empujar criaturas y puedes utilizar Destreza en lugar de Fuerza para dichas pruebas.\n\nTécnica del Evasor:\n\nLos ataques de oportunidad realizados contra ti tienen desventaja y el terreno difícil mágico y no magico no reduce tu movimiento.",
+          "used": 0
+        },
+        {
+          "id": "mx9wwhxwm5li4uv55d",
+          "name": "Recomposición — ◆",
+          "cost": 5,
+          "limit": 0,
+          "description": "Al gastar 5 puntos de tu gema del alma, te curas un dado de golpe de tu clase (Es decir el dado de tu clase + constitución).\n\n",
+          "used": 0
+        },
+        {
+          "id": "mx9wylxate8oh1ed7q",
+          "name": "Recuperación Mágica — ◆ ◆",
+          "cost": 10,
+          "limit": 0,
+          "description": "Gastando energía de la gema del alma elige uno de estos efectos:\n\n\n\n— Puedes recuperar spell slots gastando 5 puntos de tu gema del alma por nivel del hechizo (nivel 1 = 5 puntos nivel 2 = 10 puntos y así sucesivamente)\n\n\n\n— Gastando 10 puntos de tu gema del alma, puedes recuperar recursos de clases que se recuperan en descansos largos o cortos similares a: “Furia, Wild Shape, dados bardicos, canalizar divinidad, dados de superioridad  etc…”.\n\n",
+          "used": 0
+        }
+      ],
+      "log": [],
+      "seeds": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "selectedSeed": null
+    }
+  ],
+  "active": "mx9t737ts7wlq2liiwh"
+}

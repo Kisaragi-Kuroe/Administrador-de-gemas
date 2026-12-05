@@ -9,25 +9,24 @@ body {
 	font:
 		15px system-ui,
 		sans-serif;
-    background-image: url("background.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+	background-image: url("background.jpg");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-attachment: fixed;
 }
 
 .panel {
-    background: rgba(20, 29, 48, 0.85);
-    backdrop-filter: blur(8px);
+	background: rgba(20, 29, 48, 0.85);
+	backdrop-filter: blur(8px);
 }
 
 .hero {
-    background: radial-gradient(
-        ellipse at 50% 35%,
-        rgba(34, 49, 75, 0.85),
-        rgba(16, 23, 39, 0.85) 70%
-    );
+	background: radial-gradient(ellipse at 50% 35%,
+			rgba(34, 49, 75, 0.85),
+			rgba(16, 23, 39, 0.85) 70%);
 }
+
 main {
 	max-width: 1000px;
 	margin: auto;
@@ -120,7 +119,7 @@ button:disabled {
 	flex-wrap: wrap;
 }
 
-.row > * {
+.row>* {
 	flex: 1;
 }
 
@@ -130,12 +129,12 @@ button:disabled {
 }
 
 #gem {
-    display: block;
-    width: 250px;
-    max-width: 100%;
-    height: 240px;
-    margin: 0 auto;
-    overflow: visible;
+	display: block;
+	width: 250px;
+	max-width: 100%;
+	height: 240px;
+	margin: 0 auto;
+	overflow: visible;
 }
 
 #amount {
@@ -264,10 +263,10 @@ footer {
 }
 
 .quick {
-    display: grid;
-    grid-template-columns: 1fr 1fr 2fr 1fr 1fr;
-    gap: 4px;
-    align-items: center;
+	display: grid;
+	grid-template-columns: 1fr 1fr 2fr 1fr 1fr;
+	gap: 4px;
+	align-items: center;
 }
 
 .quick button {
@@ -284,151 +283,258 @@ footer {
 }
 
 #shapePath {
-	filter: drop-shadow(0 0 6px var(--gem-glow, #398ce8))
-		drop-shadow(0 0 16px var(--gem-glow, #398ce8));
+	filter: drop-shadow(0 0 6px var(--gem-glow, #398ce8)) drop-shadow(0 0 16px var(--gem-glow, #398ce8));
 	transition: filter 0.4s ease;
 }
 
 @keyframes soulPulse {
-    0%, 100% {
-        filter: brightness(1);
-    }
 
-    50% {
-        filter: brightness(1.5);
-    }
+	0%,
+	100% {
+		filter: brightness(1);
+	}
+
+	50% {
+		filter: brightness(1.5);
+	}
 }
 
 @keyframes crystalPulse {
-    0%, 100% {
-        opacity: 0.75;
-    }
 
-    50% {
-        opacity: 1;
-    }
+	0%,
+	100% {
+		opacity: 0.75;
+	}
+
+	50% {
+		opacity: 1;
+	}
 }
 
 #glow {
-    animation: soulPulse 3s ease-in-out infinite;
+	animation: soulPulse 3s ease-in-out infinite;
 }
 
 #gemLight {
-    animation: crystalPulse 3s ease-in-out infinite;
-    pointer-events: none;
+	animation: crystalPulse 3s ease-in-out infinite;
+	pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #glow,
-    #gemLight {
-        animation: none;
-    }
+
+	#glow,
+	#gemLight {
+		animation: none;
+	}
 }
 
 /* ESTRELLAS MÁGICAS */
 
 #sparkles {
-    pointer-events: none;
-    transition: opacity 0.4s ease;
+	pointer-events: none;
+	transition: opacity 0.4s ease;
 }
 
 .sparkle {
-    fill: #ffffff;
+	fill: #ffffff;
 
-    filter: drop-shadow(
-        0 0 4px var(--sparkle-color, #398ce8)
-    );
+	filter: drop-shadow(0 0 4px var(--sparkle-color, #398ce8));
 
-    transform-box: fill-box;
-    transform-origin: center;
+	transform-box: fill-box;
+	transform-origin: center;
 
-    animation: sparklePulse 3s ease-in-out infinite;
+	animation: sparklePulse 3s ease-in-out infinite;
 }
 
 @keyframes sparklePulse {
-    0%, 100% {
-        opacity: 0;
-        transform: scale(0.2);
-    }
 
-    50% {
-        opacity: 1;
-        transform: scale(1);
-    }
+	0%,
+	100% {
+		opacity: 0;
+		transform: scale(0.2);
+	}
+
+	50% {
+		opacity: 1;
+		transform: scale(1);
+	}
 }
 
-#sparkles > g:nth-child(1) .sparkle {
-    animation-delay: 0s;
+#sparkles>g:nth-child(1) .sparkle {
+	animation-delay: 0s;
 }
 
-#sparkles > g:nth-child(2) .sparkle {
-    animation-delay: -0.6s;
+#sparkles>g:nth-child(2) .sparkle {
+	animation-delay: -0.6s;
 }
 
-#sparkles > g:nth-child(3) .sparkle {
-    animation-delay: -1.4s;
+#sparkles>g:nth-child(3) .sparkle {
+	animation-delay: -1.4s;
 }
 
-#sparkles > g:nth-child(4) .sparkle {
-    animation-delay: -2s;
+#sparkles>g:nth-child(4) .sparkle {
+	animation-delay: -2s;
 }
 
-#sparkles > g:nth-child(5) .sparkle {
-    animation-delay: -0.9s;
+#sparkles>g:nth-child(5) .sparkle {
+	animation-delay: -0.9s;
 }
 
-#sparkles > g:nth-child(6) .sparkle {
-    animation-delay: -1.7s;
+#sparkles>g:nth-child(6) .sparkle {
+	animation-delay: -1.7s;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .sparkle {
-        animation: none;
-    }
+	.sparkle {
+		animation: none;
+	}
 }
 
 #profiles {
-    height: 42px;
-    margin: 0;
-    padding: 10px 14px;
+	height: 42px;
+	margin: 0;
+	padding: 10px 14px;
 }
 
 #newProfile,
 #deleteProfile {
-    height: 42px;
-    margin: 0;
+	height: 42px;
+	margin: 0;
 }
 
-.panel > .row {
-    align-items: center;
-    margin-bottom: 10px;
+.panel>.row {
+	align-items: center;
+	margin-bottom: 10px;
 }
 
 .quick button,
 #customDelta {
-    height: 38px;
-    min-width: 0;
-    margin: 0;
-    padding: 8px 2px;
-    font-size: 13px;
-    box-sizing: border-box;
+	height: 38px;
+	min-width: 0;
+	margin: 0;
+	padding: 8px 2px;
+	font-size: 13px;
+	box-sizing: border-box;
 }
 
 #customDelta {
-    width: 100%;
-    text-align: center;
-    background: #202b40;
-    border: 1px solid #43516b;
-    border-radius: 8px;
-    color: inherit;
-    outline: none;
+	width: 100%;
+	text-align: center;
+	background: #202b40;
+	border: 1px solid #43516b;
+	border-radius: 8px;
+	color: inherit;
+	outline: none;
 }
 
 #customDelta::placeholder {
-    color: #aebbd2;
+	color: #aebbd2;
 }
 
 #customDelta:focus {
-    border-color: #e4d2a3;
-    box-shadow: 0 0 6px rgba(228, 210, 163, 0.2);
+	border-color: #e4d2a3;
+	box-shadow: 0 0 6px rgba(228, 210, 163, 0.2);
+}
+
+/* ANIMACIÓN DE PURIFICACIÓN */
+
+#purificationParticles {
+	pointer-events: none;
+	overflow: visible;
+}
+
+.purificationParticle {
+	transform-box: fill-box;
+	transform-origin: center;
+	pointer-events: none;
+
+	animation: purificationBurst var(--duration) ease-out var(--delay) both;
+}
+
+@keyframes purificationBurst {
+
+	0% {
+		opacity: 0;
+		transform: translate(0, 0) scale(0.5);
+	}
+
+	15% {
+		opacity: 1;
+		transform: translate(0, 0) scale(1);
+	}
+
+	60% {
+		opacity: 0.8;
+	}
+
+	100% {
+		opacity: 0;
+		transform:
+			translate(var(--dx), var(--dy)) scale(0.1);
+	}
+}
+
+/* Recuperación gradual del brillo */
+
+#shadow {
+	transition: height 1.2s ease;
+}
+
+#glow,
+#sparkles {
+	transition: opacity 1.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.purificationParticle {
+		animation: none;
+		opacity: 0;
+	}
+
+	#shadow,
+	#glow,
+	#sparkles {
+		transition: none;
+	}
+}
+
+/* TRANSFORMACIÓN EN GRIEF SEED */
+
+#griefSeedForm {
+	pointer-events: none;
+
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
+#griefSeedForm.transformed {
+	animation: witchTransformation 1.5s ease-out both;
+}
+
+@keyframes witchTransformation {
+
+	0% {
+		opacity: 0;
+		transform: scale(0.75);
+		filter: brightness(0);
+	}
+
+	40% {
+		opacity: 1;
+		transform: scale(1.08);
+		filter: brightness(0.4);
+	}
+
+	100% {
+		opacity: 1;
+		transform: scale(1);
+		filter: brightness(1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#griefSeedForm.transformed {
+		animation: none;
+	}
 }

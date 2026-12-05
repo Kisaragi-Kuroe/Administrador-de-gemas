@@ -1,0 +1,118 @@
+{
+  "profiles": [
+    {
+      "id": "mx88ke88f1u5fm3gynt",
+      "name": "Nuevo personaje",
+      "wish": "",
+      "max": 20,
+      "pga": 20,
+      "shape": "Mariposa",
+      "color": "#398ce8",
+      "skills": [],
+      "log": [],
+      "seeds": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "selectedSeed": null
+    },
+    {
+      "id": "mx88ke88ew54zgnzzyw",
+      "name": "Daniel",
+      "wish": "\"Poder ser algo que los demás no desprecien\"",
+      "max": 100,
+      "pga": 100,
+      "shape": "Media luna",
+      "color": "#284c73",
+      "skills": [
+        {
+          "id": "mx88ke88mjtqzhtx9r",
+          "name": "Preternatural Permutations",
+          "cost": 5,
+          "limit": 0,
+          "used": 0,
+          "description": "Por los próximos 3 tiempos, puedes entrar y salir de Wild Shape sin que cuente para su límite de usos, siempre que el CR de la criatura en la que te transformas sea 0. Adicionalmente, puedes cambiar de bestia durante Wild Shape, a otra de CR 0, o pagando un uso normal de Wild Shape para un CR mayor. "
+        },
+        {
+          "id": "mx88lfiynxh6s2vpjhm",
+          "name": "Chaotic Adaptation",
+          "cost": 10,
+          "limit": 0,
+          "description": "<Too many words>",
+          "used": 0
+        }
+      ],
+      "log": [
+        "20:05 · Ajuste PGA: 90 → 100",
+        "20:05 · Ajuste PGA: 80 → 90",
+        "20:05 · Ajuste PGA: 70 → 80",
+        "20:05 · Ajuste PGA: 60 → 70",
+        "20:05 · Ajuste PGA: 50 → 60",
+        "20:05 · Ajuste PGA: 40 → 50",
+        "20:05 · Ajuste PGA: 30 → 40",
+        "20:05 · Ajuste PGA: 20 → 30",
+        "20:05 · Ajuste PGA: 10 → 20",
+        "20:05 · Ajuste PGA: 0 → 10",
+        "20:04 · Ajuste PGA: 10 → 0",
+        "20:04 · Ajuste PGA: 20 → 10",
+        "20:04 · Ajuste PGA: 30 → 20",
+        "20:04 · Ajuste PGA: 40 → 30",
+        "20:04 · Ajuste PGA: 50 → 40",
+        "20:04 · Ajuste PGA: 55 → 50",
+        "20:04 · Ajuste PGA: 60 → 55",
+        "20:04 · Ajuste PGA: 65 → 60",
+        "20:04 · Ajuste PGA: 70 → 65",
+        "20:04 · Ajuste PGA: 65 → 70",
+        "20:04 · Ajuste PGA: 60 → 65",
+        "20:04 · Ajuste PGA: 55 → 60",
+        "20:04 · Ajuste PGA: 50 → 55",
+        "20:04 · Ajuste PGA: 45 → 50",
+        "20:04 · Ajuste PGA: 40 → 45",
+        "20:04 · Ajuste PGA: 35 → 40",
+        "20:04 · Ajuste PGA: 30 → 35",
+        "20:04 · Ajuste PGA: 35 → 30",
+        "20:04 · Ajuste PGA: 40 → 35",
+        "20:04 · Ajuste PGA: 45 → 40",
+        "20:04 · Ajuste PGA: 50 → 45",
+        "20:04 · Ajuste PGA: 55 → 50",
+        "20:04 · Ajuste PGA: 60 → 55",
+        "20:04 · Ajuste PGA: 65 → 60",
+        "20:04 · Ajuste PGA: 70 → 65",
+        "20:04 · Ajuste PGA: 75 → 70",
+        "20:04 · Ajuste PGA: 80 → 75",
+        "20:04 · Ajuste PGA: 85 → 80",
+        "20:04 · Ajuste PGA: 90 → 85",
+        "20:04 · Ajuste PGA: 95 → 90",
+        "20:04 · Ajuste PGA: 100 → 95",
+        "15:22 · Gema purificada con Candeloro · 1 usos restantes",
+        "15:22 · Ajuste PGA: 100 → 90"
+      ],
+      "seeds": [
+        {
+          "name": "Candeloro",
+          "uses": 1
+        },
+        {
+          "name": "Candy",
+          "uses": 2
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "selectedSeed": 0
+    }
+  ],
+  "active": "mx88ke88ew54zgnzzyw"
+}

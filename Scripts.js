@@ -174,7 +174,7 @@ function validate(d) {
 try {
 	let saved = localStorage.getItem(key);
 	if (saved) data = validate(JSON.parse(saved));
-} catch (e) {}
+} catch (e) { }
 const current = () => data.profiles.find((x) => x.id === data.active);
 function save() {
 	try {
@@ -191,8 +191,8 @@ function log(t) {
 			hour: "2-digit",
 			minute: "2-digit",
 		}) +
-			" · " +
-			t,
+		" · " +
+		t,
 	);
 	current().log = current().log.slice(0, 100);
 }
@@ -202,6 +202,116 @@ function button(t, fn, disabled = false) {
 	b.onclick = fn;
 	b.disabled = disabled;
 	return b;
+}
+function animatePurification(corruption = 1) {
+
+	const layer = $("purificationParticles");
+
+	layer.replaceChildren();
+
+	if (window.matchMedia(
+		"(prefers-reduced-motion: reduce)"
+	).matches) return;
+
+	const namespace = "http://www.w3.org/2000/svg";
+
+	const particleCount = Math.round(
+		15 + 65 * corruption
+	);
+
+	for (let i = 0; i < particleCount; i++) {
+
+		const particle = document.createElementNS(
+			namespace,
+			"circle"
+		);
+
+		const angle = Math.random() * Math.PI * 2;
+
+		const distance = 35 + Math.random() * 85;
+
+		const x = 90 + (Math.random() - 0.5) * 45;
+		const y = 80 + (Math.random() - 0.5) * 60;
+
+		const dx = Math.cos(angle) * distance;
+		const dy = Math.sin(angle) * distance - 20;
+
+		const size = 0.8 + Math.random() * 3.5;
+
+		const duration = 2255 + Math.random() * 1845;
+		const delay = Math.random() * 500;
+
+		particle.setAttribute("cx", x);
+		particle.setAttribute("cy", y);
+		particle.setAttribute("r", size);
+
+		particle.setAttribute(
+			"fill",
+			Math.random() > 0.25
+				? "#08060d"
+				: "#302438"
+		);
+
+		particle.setAttribute(
+			"class",
+			"purificationParticle"
+		);
+
+		particle.style.setProperty("--dx", dx + "px");
+		particle.style.setProperty("--dy", dy + "px");
+
+		particle.style.setProperty(
+			"--duration",
+			duration + "ms"
+		);
+
+		particle.style.setProperty(
+			"--delay",
+			delay + "ms"
+		);
+
+		layer.appendChild(particle);
+
+		setTimeout(() => {
+			particle.remove();
+		}, duration + delay + 100);
+	}
+}
+function updateGemTransformation(a) {
+
+	const corrupted = a.pga <= 0;
+
+	const soulGem = $("soulGemBody");
+	const griefSeed = $("griefSeedForm");
+
+	const wasTransformed =
+		griefSeed.style.display === "inline";
+
+	soulGem.style.display =
+		corrupted ? "none" : "inline";
+
+	griefSeed.style.display =
+		corrupted ? "inline" : "none";
+
+	if (corrupted && !wasTransformed) {
+
+		griefSeed.classList.add("transformed");
+
+	} else if (!corrupted) {
+
+		griefSeed.classList.remove("transformed");
+	}
+
+	if (corrupted) {
+
+		$("glow").setAttribute("opacity", 0);
+
+		const sparkles = $("sparkles");
+
+		if (sparkles) {
+			sparkles.style.opacity = 0;
+		}
+	}
 }
 function render() {
 	let a = current(),
@@ -228,8 +338,8 @@ function render() {
 		.querySelectorAll("[data-delta]")
 		.forEach(
 			(b) =>
-				(b.disabled =
-					Number(b.dataset.delta) < 0 ? a.pga === 0 : a.pga === a.max),
+			(b.disabled =
+				Number(b.dataset.delta) < 0 ? a.pga === 0 : a.pga === a.max),
 		);
 	$("skills").replaceChildren();
 	for (let s of a.skills) {
@@ -318,10 +428,12 @@ function render() {
 
 	sparkles.style.setProperty("--sparkle-color", a.color);
 
-    $("romboFacets").style.display =
-    a.shape === "Rombo" ? "inline" : "none";
+	$("romboFacets").style.display =
+		a.shape === "Rombo" ? "inline" : "none";
 
-$("romboFacets").style.opacity = r;
+	$("romboFacets").style.opacity = r;
+
+	updateGemTransformation(a);
 }
 function renderSeeds() {
 	let a = current(),
@@ -464,53 +576,53 @@ $("color").oninput = () => {
 };
 document.querySelectorAll("[data-delta]").forEach(
 	(b) =>
-		(b.onclick = () => {
-			let a = current(),
-				old = a.pga;
-			a.pga = int(a.pga + Number(b.dataset.delta), 0, a.max);
-			log("Ajuste PGA: " + old + " → " + a.pga);
-			render();
-		}),
+	(b.onclick = () => {
+		let a = current(),
+			old = a.pga;
+		a.pga = int(a.pga + Number(b.dataset.delta), 0, a.max);
+		log("Ajuste PGA: " + old + " → " + a.pga);
+		render();
+	}),
 );
 
 // Ajuste personalizado de PGA
 
 $("customDelta").addEventListener("keydown", (e) => {
 
-    if (e.key !== "Enter") return;
+	if (e.key !== "Enter") return;
 
-    e.preventDefault();
+	e.preventDefault();
 
-    const field = $("customDelta");
-    const value = field.value.trim();
+	const field = $("customDelta");
+	const value = field.value.trim();
 
-    // Comprobar que sea un número entero válido
-    if (!/^[+-]?\d+$/.test(value)) {
-        alert("Introduce un número positivo o negativo.");
-        return;
-    }
+	// Comprobar que sea un número entero válido
+	if (!/^[+-]?\d+$/.test(value)) {
+		alert("Introduce un número positivo o negativo.");
+		return;
+	}
 
-    const delta = Number(value);
+	const delta = Number(value);
 
-    if (!Number.isSafeInteger(delta)) {
-        alert("Introduce un número válido.");
-        return;
-    }
+	if (!Number.isSafeInteger(delta)) {
+		alert("Introduce un número válido.");
+		return;
+	}
 
-    let a = current();
-    let old = a.pga;
+	let a = current();
+	let old = a.pga;
 
-    // Aplicar modificación respetando los límites
-    a.pga = int(a.pga + delta, 0, a.max);
+	// Aplicar modificación respetando los límites
+	a.pga = int(a.pga + delta, 0, a.max);
 
-    // Registrar modificación en el historial
-    log("Ajuste PGA: " + old + " → " + a.pga);
+	// Registrar modificación en el historial
+	log("Ajuste PGA: " + old + " → " + a.pga);
 
-    // Limpiar el campo
-    field.value = "";
+	// Limpiar el campo
+	field.value = "";
 
-    // Actualizar la gema y guardar los cambios
-    render();
+	// Actualizar la gema y guardar los cambios
+	render();
 });
 
 $("purify").onclick = () => {
@@ -527,7 +639,17 @@ $("purify").onclick = () => {
 		return;
 	}
 	let seed = a.seeds[i];
+
+	// Calcular la corrupción antes de purificar
+	const previousCorruption = 1 - (a.pga / a.max);
+
+	// Iniciar la expulsión de impurezas
+	animatePurification(previousCorruption);
+
+	// Restaurar los PGA
 	a.pga = a.max;
+
+	// Consumir un uso de la Grief Seed
 	seed.uses--;
 	log(
 		"Gema purificada con " + seed.name + " · " + seed.uses + " usos restantes",
@@ -568,8 +690,8 @@ $("clearLog").onclick = () => {
 };
 $("export").onclick = () => {
 	let url = URL.createObjectURL(
-			new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
-		),
+		new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
+	),
 		a = document.createElement("a");
 	a.href = url;
 	a.download = "Soul_Gem_Backup.json";
