@@ -1,3 +1,4 @@
+import { actualizarCorrupcion } from "./Corrupcion.js";
 import { iniciarSincronizacion } from "./Sincronizacion.js";
 const shapes = {
 	Mariposa: [
@@ -443,6 +444,7 @@ function render() {
 	$("romboFacets").style.opacity = r;
 
 	updateGemTransformation(a);
+	actualizarCorrupcion($("shadow"), r, a.color);
 }
 function renderSeeds() {
 	let a = current(),

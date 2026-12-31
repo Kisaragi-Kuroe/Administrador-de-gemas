@@ -1,3 +1,4 @@
+import { actualizarCorrupcion } from "../Corrupcion.js";
 import { get as getAdminBackup } from "../Firebase.js";
 import { pedirMotivoPGA } from "../Motivos.js";
 import { auth, database, ref, get, onValue, onAuthStateChanged, runTransaction } from "../Firebase.js";
@@ -390,7 +391,17 @@ function gem(p, idx) {
     const body = svgNode("path", { d: paths[0], fill: "url(#" + id + ")", "fill-rule": "evenodd", stroke: "#d4bd89", "stroke-width": "2.4", "stroke-linejoin": "round" }, g);
     body.style.filter = "drop-shadow(0 0 " + (12 * ratio) + "px " + color + ")";
     svgNode("ellipse", { cx: 34, cy: 30, rx: 8, ry: 16, fill: "white", opacity: .45 * ratio, transform: "rotate(25 34 30)", "clip-path": "url(#" + id + "-clip)" }, g);
-    svgNode("rect", { width: 100, height: 112 * (1 - ratio), fill: "#100e17", opacity: ".96", "clip-path": "url(#" + id + "-clip)" }, g);
+    const sombra = svgNode("rect", {
+        width: 100,
+        height: 112 * (1 - ratio),
+        fill: "#100e17",
+        opacity: ".96",
+        "clip-path": "url(#" + id + "-clip)"
+    }, g);
+
+    actualizarCorrupcion(sombra, ratio, color, {
+        compacta: true
+    });
     svgNode("path", { d: paths[1], fill: "none", stroke: "#f3dfb1", "stroke-width": ".8", opacity: .65 * ratio, "clip-path": "url(#" + id + "-clip)" }, g);
     return svg;
 }
