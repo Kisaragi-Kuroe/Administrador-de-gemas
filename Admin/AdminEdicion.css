@@ -1,0 +1,127 @@
+.admin-editor {
+    border: 1px solid #665d4b;
+    background: #101827;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 0 0 22px
+}
+
+.admin-editor h3 {
+    margin: 0;
+    color: var(--gold)
+}
+
+.admin-editor .editor-summary {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 5px 0 14px
+}
+
+.admin-editor fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0
+}
+
+.admin-editor fieldset:disabled {
+    opacity: .65
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px
+}
+
+.admin-group {
+    border: 1px solid var(--line);
+    padding: 12px;
+    border-radius: 9px;
+    min-width: 0
+}
+
+.admin-group label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 7px
+}
+
+.admin-row {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    align-items: center
+}
+
+.admin-row input {
+    flex: 1;
+    min-width: 80px;
+    width: 95px;
+    padding: 9px;
+    background: #202b40;
+    border: 1px solid #4b5970;
+    color: var(--text);
+    border-radius: 7px;
+    font: inherit
+}
+
+.admin-row input:focus-visible {
+    outline: 2px solid var(--gold)
+}
+
+.admin-row .button {
+    padding: 8px 12px
+}
+
+.admin-editor button:disabled,
+.slot button:disabled {
+    opacity: .5;
+    cursor: not-allowed
+}
+
+.admin-editor .primary {
+    background: #d8c394;
+    color: #141d30;
+    border-color: #d8c394;
+    font-weight: 650
+}
+
+.admin-editor .operation-status {
+    min-height: 1.45em;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #86d9a5
+}
+
+.admin-editor .operation-status.error {
+    color: var(--danger)
+}
+
+.slot-controls {
+    display: grid;
+    gap: 5px;
+    margin-top: 8px;
+    justify-items: stretch
+}
+
+.slot-controls .button {
+    font-size: 12px;
+    padding: 5px 7px;
+    min-width: 0
+}
+
+.slot-controls .remove {
+    color: #ffabb1
+}
+
+@media(max-width:650px) {
+    .admin-grid {
+        grid-template-columns: 1fr
+    }
+
+    .admin-editor {
+        padding: 12px
+    }
+}

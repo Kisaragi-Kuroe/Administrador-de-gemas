@@ -1,3 +1,4 @@
+import { iniciarSincronizacion } from "./Sincronizacion.js";
 const shapes = {
 	Mariposa: [
 		"M50 59 C35 5 1 10 9 39 C12 54 25 59 37 64 C7 63 10 100 29 99 C43 98 48 78 50 70 C52 78 57 98 71 99 C90 100 93 63 63 64 C75 59 88 54 91 39 C99 10 65 5 50 59 Z",
@@ -94,7 +95,7 @@ const colors = [
 	"#f1d4ad",
 ];
 const $ = (id) => document.getElementById(id),
-	key = "soul-gem-manager-v1";
+	key = "soul-gem-manager-v1:" + document.getElementById("managerView").dataset.uid;
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2);
 function fresh(name = "Nuevo personaje") {
 	return {
@@ -135,26 +136,35 @@ initial.skills = [
 }));
 let data = { profiles: [initial], active: initial.id },
 	editing = null;
+let cloud = null, applying = false, hasLocal = false;
 const int = (x, min, max) =>
 	Math.max(min, Math.min(max, Math.floor(Number(x) || 0)));
 function validate(d) {
 	if (!d || !Array.isArray(d.profiles) || !d.profiles.length)
 		throw Error("Copia inválida");
+	const profileIds = new Set();
 	let profiles = d.profiles.map((x) => {
 		let a = fresh(String(x.name || "Sin nombre"));
+		if (typeof x.id === "string" && /^[a-zA-Z0-9_-]{1,128}$/.test(x.id) && !profileIds.has(x.id)) a.id = x.id;
+		profileIds.add(a.id);
 		a.wish = String(x.wish || "");
 		a.max = int(x.max, 1, 99999);
 		a.pga = int(x.pga, 0, a.max);
 		a.shape = Object.hasOwn(shapes, x.shape) ? x.shape : "Mariposa";
 		a.color = /^#[0-9a-f]{6}$/i.test(x.color) ? x.color : "#398ce8";
-		a.skills = (Array.isArray(x.skills) ? x.skills : []).map((s) => ({
-			id: uid(),
-			name: String(s.name || "Habilidad"),
-			cost: int(s.cost, 0, 99999),
-			limit: int(s.limit, 0, 999),
-			used: int(s.used, 0, int(s.limit, 0, 999)),
-			description: String(s.description || ""),
-		}));
+		const skillIds = new Set();
+		a.skills = (Array.isArray(x.skills) ? x.skills : []).map((s) => {
+			const id = typeof s.id === "string" && /^[a-zA-Z0-9_-]{1,128}$/.test(s.id) && !skillIds.has(s.id) ? s.id : uid();
+			skillIds.add(id);
+			return {
+				id,
+				name: String(s.name || "Habilidad"),
+				cost: int(s.cost, 0, 99999),
+				limit: int(s.limit, 0, 999),
+				used: int(s.used, 0, int(s.limit, 0, 999)),
+				description: String(s.description || ""),
+			};
+		});
 		a.log = (Array.isArray(x.log) ? x.log : []).slice(0, 100).map(String);
 		a.seeds = Array.from({ length: 9 }, (_, i) => {
 			let t = x.seeds?.[i];
@@ -173,17 +183,15 @@ function validate(d) {
 }
 try {
 	let saved = localStorage.getItem(key);
-	if (saved) data = validate(JSON.parse(saved));
+	if (saved) { data = validate(JSON.parse(saved)); hasLocal = true; }
 } catch (e) { }
 const current = () => data.profiles.find((x) => x.id === data.active);
+function cacheConfirmed() {
+	try { localStorage.setItem(key, JSON.stringify(data)); }
+	catch (e) { /* La copia principal se conserva en Firebase. */ }
+}
 function save() {
-	try {
-		localStorage.setItem(key, JSON.stringify(data));
-		$("saveStatus").textContent = "Guardado local automático activo.";
-	} catch (e) {
-		$("saveStatus").textContent =
-			"Guardado local no disponible. Exporta una copia JSON.";
-	}
+	if (!applying && cloud) cloud.publish(data);
 }
 function log(t) {
 	current().log.unshift(
@@ -383,6 +391,7 @@ function render() {
 			}),
 			button("×", () => {
 				if (confirm("¿Eliminar " + s.name + "?")) {
+					log("Habilidad retirada: " + s.name);
 					a.skills = a.skills.filter((x) => x.id !== s.id);
 					resetForm();
 					render();
@@ -453,6 +462,7 @@ function renderSeeds() {
 					if (name && name.trim()) {
 						a.seeds[i] = { name: name.trim(), uses: 2 };
 						a.selectedSeed = i;
+						log("Grief Seed añadida: " + a.seeds[i].name);
 						render();
 					}
 				}),
@@ -481,12 +491,14 @@ function renderSeeds() {
 				button("Renombrar", () => {
 					let n = prompt("Nombre", seed.name);
 					if (n && n.trim()) {
+						log("Grief Seed renombrada: " + seed.name + " → " + n.trim());
 						seed.name = n.trim();
 						render();
 					}
 				}),
 				button("Quitar", () => {
 					if (confirm("¿Quitar esta Grief Seed?")) {
+						log("Grief Seed retirada: " + seed.name);
 						a.seeds[i] = null;
 						if (a.selectedSeed === i) a.selectedSeed = null;
 						render();
@@ -519,6 +531,7 @@ function resetForm() {
 for (let s of Object.keys(shapes)) $("shape").add(new Option(s, s));
 for (let c of colors) {
 	let b = button("", () => {
+		if (current().color !== c) log("Color de la gema: " + c);
 		current().color = c;
 		$("color").value = c;
 		render();
@@ -540,6 +553,7 @@ $("newProfile").onclick = () => {
 		let a = fresh(n.trim());
 		data.profiles.push(a);
 		data.active = a.id;
+		log("Personaje creado");
 		sync();
 	}
 };
@@ -552,25 +566,33 @@ $("deleteProfile").onclick = () => {
 	}
 };
 $("name").onchange = () => {
+	const before = current().name;
 	current().name = $("name").value.trim() || "Sin nombre";
+	if (before !== current().name) log("Nombre: " + before + " → " + current().name);
 	sync();
 };
-$("wish").oninput = () => {
+$("wish").onchange = () => {
+	if (current().wish === $("wish").value) return;
 	current().wish = $("wish").value;
+	log("Deseo actualizado");
 	save();
 };
 $("max").onchange = () => {
 	let a = current();
+	const previous = a.max;
 	a.max = int($("max").value, 1, 99999);
+	if (previous !== a.max) log("Capacidad máxima: " + previous + " → " + a.max);
 	a.pga = Math.min(a.pga, a.max);
 	$("max").value = a.max;
 	render();
 };
 $("shape").onchange = () => {
+	if (current().shape !== $("shape").value) log("Forma: " + current().shape + " → " + $("shape").value);
 	current().shape = $("shape").value;
 	render();
 };
-$("color").oninput = () => {
+$("color").onchange = () => {
+	if (current().color !== $("color").value) log("Color de la gema: " + $("color").value);
 	current().color = $("color").value;
 	render();
 };
@@ -678,6 +700,7 @@ $("skillForm").onsubmit = (e) => {
 		};
 	if (!v.name) return;
 	v.used = Math.min(s ? s.used : 0, v.limit);
+	log((s ? "Habilidad editada: " : "Habilidad añadida: ") + v.name);
 	if (s) Object.assign(s, v);
 	else a.skills.push(v);
 	resetForm();
@@ -701,7 +724,9 @@ $("export").onclick = () => {
 $("import").onclick = () => $("file").click();
 $("file").onchange = async () => {
 	try {
+		const before = data;
 		let d = validate(JSON.parse(await $("file").files[0].text()));
+		if (before !== data || !cloud?.canEdit()) { alert("La ficha cambió o perdió conexión. Vuelve a intentar la importación."); $("file").value = ""; return; }
 		if (confirm("¿Reemplazar los personajes actuales con esta copia?")) {
 			data = d;
 			sync();
@@ -712,3 +737,55 @@ $("file").onchange = async () => {
 	$("file").value = "";
 };
 sync();
+const manager = $("managerView");
+const bar = manager.querySelector(".account-bar");
+const accountStatus = bar.querySelector("div > span:last-child");
+const controls = document.createElement("div");
+controls.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;align-items:center";
+bar.append(controls);
+if (manager.dataset.role === "administrador") {
+	const panel = button("Panel de administración", () => { location.href = "./Admin/Admin.html"; });
+	panel.id = "openAdmin";
+	controls.append(panel);
+}
+const recovery = button("Descargar cambio no confirmado", () => {
+	const raw = cloud?.recovery();
+	if (!raw) return;
+	const url = URL.createObjectURL(new Blob([raw], { type: "application/json" }));
+	const a = document.createElement("a");
+	a.href = url; a.download = "Soul_Gem_Cambio_No_Confirmado.json"; a.click();
+	setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+recovery.hidden = true;
+controls.append(recovery);
+const lock = (on, pending) => {
+	manager.querySelector(".layout").inert = on;
+	$("profiles").closest(".row").inert = on;
+	$("import").disabled = on;
+	$("file").disabled = on;
+	if ($("openAdmin")) $("openAdmin").disabled = pending;
+	$("logout").disabled = pending;
+};
+cloud = iniciarSincronizacion({
+	local: () => data,
+	hasLocal,
+	fresh: () => { const p = fresh(); return { profiles: [p], active: p.id }; },
+	validate,
+	apply: remote => {
+		const preferred = data.active;
+		applying = true;
+		try {
+			data = remote;
+			if (data.profiles.some(p => p.id === preferred)) data.active = preferred;
+			sync();
+			cacheConfirmed();
+		} finally { applying = false; }
+	},
+	status: (text, error) => {
+		accountStatus.textContent = text;
+		accountStatus.style.color = error ? "#ff8994" : "";
+		$("saveStatus").textContent = text;
+	},
+	lock,
+	onRecovery: () => { recovery.hidden = false; }
+});
