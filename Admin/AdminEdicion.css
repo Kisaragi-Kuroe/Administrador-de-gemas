@@ -125,3 +125,90 @@
         padding: 12px
     }
 }
+
+.admin-delete-button {
+    background: rgba(143, 41, 58, 0.2);
+    border: 1px solid #984657;
+    color: #ff9da8;
+}
+
+.admin-delete-button:hover:not(:disabled) {
+    background: #803343;
+    border-color: #e17a8c;
+    color: #ffffff;
+}
+.pga-reason-dialog {
+    width: min(460px, 90vw);
+    box-sizing: border-box;
+    padding: 26px;
+    background: #141b2b;
+    color: #e2e8f0;
+    border: 1px solid #897957;
+    border-radius: 16px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.6);
+}
+
+.pga-reason-dialog::backdrop {
+    background: rgba(5, 7, 15, 0.75);
+    backdrop-filter: blur(4px);
+}
+
+.pga-reason-dialog h2 {
+    margin: 0 0 12px;
+    color: #d8c396;
+}
+
+.pga-reason-summary {
+    color: #b9c5d8;
+    margin-bottom: 20px;
+}
+
+.pga-reason-dialog label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.pga-reason-dialog textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 105px;
+    padding: 12px;
+    background: #202a3c;
+    color: #e2e8f0;
+    border: 1px solid #465266;
+    border-radius: 9px;
+    font: inherit;
+    resize: vertical;
+}
+
+.pga-reason-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.pga-reason-buttons button {
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+}
+
+.pga-reason-cancel {
+    background: #202a3c;
+    color: #e2e8f0;
+    border: 1px solid #465266;
+}
+
+.pga-reason-confirm {
+    background: #d8c396;
+    color: #141b2b;
+    border: 1px solid #b5a17a;
+    font-weight: bold !important;
+}
+
+.pga-reason-confirm:hover {
+    background: #ead8ad;
+}

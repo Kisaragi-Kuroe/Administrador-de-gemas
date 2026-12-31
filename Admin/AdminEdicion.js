@@ -18,7 +18,23 @@ export function buildAdminRecord(record, target, command, meta) {
     const p = matches[0];
     if (!integer(p.max, 1, 99999) || !integer(p.pga, 0, p.max) || !Array.isArray(p.seeds) || p.seeds.length !== 9 || !Array.isArray(p.log)) return;
     let event = "";
-    if (command.kind === "delta" || command.kind === "pga" || command.kind === "purify") {
+
+    if (command.kind === "deleteProfile") {
+        if (data.profiles.length <= 1) return;
+
+        const remaining = data.profiles.filter(
+            profile => profile.id !== target.id
+        );
+
+        data.profiles = remaining;
+
+        if (!remaining.some(profile => profile.id === data.active)) {
+            data.active = remaining[0].id;
+        }
+
+        event = "Personaje eliminado por el administrador: " + p.name;
+
+    } else if (command.kind === "delta" || command.kind === "pga" || command.kind === "purify") {
         const old = p.pga;
         if (command.kind === "delta") {
             if (!integer(command.value, -99999, 99999)) return;
@@ -57,7 +73,18 @@ export function buildAdminRecord(record, target, command, meta) {
             } else return;
         }
     }
-    p.log = [meta.label + " · [DM] " + event, ...p.log].slice(0, 100);
+    if (command.kind !== "deleteProfile") {
+      if (["delta", "pga", "max"].includes(command.kind)) {
+    if (typeof command.reason !== "string") return;
+
+    const motivo = command.reason.trim();
+
+    if (!motivo || motivo.length > 200) return;
+
+    event += " · Motivo: " + motivo;
+}
+        p.log = [meta.label + " · [DM] " + event, ...p.log].slice(0, 100);
+    }
     const next = { ...record, schema: 2, version: record.version + 1, revision: meta.revision, state: JSON.stringify(data), updatedAt: { ".sv": "timestamp" } };
     return { ...next, activity: activityFor(record, next, { source: "admin", actorUid: meta.actorUid }) };
 }

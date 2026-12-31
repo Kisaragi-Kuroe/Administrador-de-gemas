@@ -596,55 +596,145 @@ $("color").onchange = () => {
 	current().color = $("color").value;
 	render();
 };
-document.querySelectorAll("[data-delta]").forEach(
-	(b) =>
-	(b.onclick = () => {
-		let a = current(),
-			old = a.pga;
-		a.pga = int(a.pga + Number(b.dataset.delta), 0, a.max);
-		log("Ajuste PGA: " + old + " → " + a.pga);
-		render();
-	}),
-);
+function pedirMotivoPGA(personaje, cambio) {
+    if (document.querySelector(".pga-reason-dialog[open]")) {
+        return Promise.resolve(null);
+    }
+
+    return new Promise(resolve => {
+        const dialog = document.createElement("dialog");
+        dialog.className = "pga-reason-dialog";
+
+        dialog.innerHTML = `
+            <form method="dialog">
+                <h2>Justificar ajuste de PGA</h2>
+
+                <p class="pga-reason-summary"></p>
+
+                <label for="pgaReason">Motivo del ajuste</label>
+
+                <textarea
+                    id="pgaReason"
+                    placeholder="Describe el motivo de la modificación..."
+                    maxlength="200"
+                    rows="4"
+                    required
+                ></textarea>
+
+                <div class="pga-reason-buttons">
+                    <button type="button" class="pga-reason-cancel">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="pga-reason-confirm">
+                        Confirmar ajuste
+                    </button>
+                </div>
+            </form>
+        `;
+
+        dialog.querySelector(".pga-reason-summary").textContent =
+            personaje.name + " · " +
+            (cambio > 0 ? "+" : "") + cambio + " PGA";
+
+        const input = dialog.querySelector("textarea");
+
+        dialog.querySelector("form").addEventListener("submit", e => {
+            e.preventDefault();
+
+            if (!input.value.trim()) {
+                input.focus();
+                return;
+            }
+
+            dialog.close("confirmar");
+        });
+
+        dialog.querySelector(".pga-reason-cancel")
+            .addEventListener("click", () => {
+                dialog.close("cancelar");
+            });
+
+        dialog.addEventListener("close", () => {
+            const motivo = dialog.returnValue === "confirmar"
+                ? input.value.trim()
+                : null;
+
+            dialog.remove();
+            resolve(motivo);
+        }, { once: true });
+
+        document.body.appendChild(dialog);
+        dialog.showModal();
+        input.focus();
+    });
+}
+
+async function aplicarAjustePGA(delta) {
+    const a = current();
+
+    if (!a || !Number.isSafeInteger(delta)) return false;
+
+    const old = a.pga;
+    const max = a.max;
+    const nuevo = int(old + delta, 0, max);
+
+    if (nuevo === old) return false;
+
+    const motivo = await pedirMotivoPGA(a, nuevo - old);
+
+    if (motivo === null) return false;
+
+    if (current() !== a || a.pga !== old || a.max !== max) {
+        alert("La ficha cambió. Vuelve a intentar el ajuste.");
+        return false;
+    }
+
+    a.pga = nuevo;
+
+    log(
+        "Ajuste PGA: " + old + " → " + a.pga +
+        " · Motivo: " + motivo
+    );
+
+    render();
+
+    return true;
+}
+
+document.querySelectorAll("[data-delta]").forEach(b => {
+    b.onclick = () => {
+        aplicarAjustePGA(Number(b.dataset.delta));
+    };
+});
 
 // Ajuste personalizado de PGA
 
-$("customDelta").addEventListener("keydown", (e) => {
+$("customDelta").addEventListener("keydown", async (e) => {
+    if (e.key !== "Enter") return;
 
-	if (e.key !== "Enter") return;
+    e.preventDefault();
 
-	e.preventDefault();
+    const field = $("customDelta");
+    const value = field.value.trim();
 
-	const field = $("customDelta");
-	const value = field.value.trim();
+    if (!/^[+-]?\d+$/.test(value)) {
+        alert("Introduce un número positivo o negativo.");
+        return;
+    }
 
-	// Comprobar que sea un número entero válido
-	if (!/^[+-]?\d+$/.test(value)) {
-		alert("Introduce un número positivo o negativo.");
-		return;
-	}
+    const delta = Number(value);
 
-	const delta = Number(value);
+    if (!Number.isSafeInteger(delta) || delta === 0) {
+        alert("Introduce una cantidad válida distinta de cero.");
+        return;
+    }
 
-	if (!Number.isSafeInteger(delta)) {
-		alert("Introduce un número válido.");
-		return;
-	}
+    const aplicado = await aplicarAjustePGA(delta);
 
-	let a = current();
-	let old = a.pga;
-
-	// Aplicar modificación respetando los límites
-	a.pga = int(a.pga + delta, 0, a.max);
-
-	// Registrar modificación en el historial
-	log("Ajuste PGA: " + old + " → " + a.pga);
-
-	// Limpiar el campo
-	field.value = "";
-
-	// Actualizar la gema y guardar los cambios
-	render();
+    if (aplicado && field.value.trim() === value) {
+        field.value = "";
+    }
 });
 
 $("purify").onclick = () => {

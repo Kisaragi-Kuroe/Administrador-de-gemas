@@ -1,3 +1,5 @@
+import { get as getAdminBackup } from "../Firebase.js";
+import { pedirMotivoPGA } from "../Motivos.js";
 import { auth, database, ref, get, onValue, onAuthStateChanged, runTransaction } from "../Firebase.js";
 import { editableRecord, buildAdminRecord } from "./AdminEdicion.js";
 import { createActivityPanel } from "./AdminActividad.js";
@@ -141,6 +143,32 @@ async function submit(p, command) {
     if (p.pga > 0 && ((command.kind === "delta" && p.pga + command.value <= 0) || (command.kind === "pga" && command.value === 0))) {
         if (!confirm("Este ajuste dejará la gema de " + p.name + " totalmente corrompida (0 PGA). ¿Continuar?")) return;
     }
+    if (["delta", "pga", "max"].includes(command.kind)) {
+        let cambio;
+
+        if (command.kind === "delta") {
+            cambio = Math.max(0, Math.min(p.max,
+                p.pga + command.value)) - p.pga;
+        } else if (command.kind === "pga") {
+            cambio = command.value - p.pga;
+        } else {
+            cambio = command.value - p.max;
+        }
+
+        if (cambio === 0) return;
+
+        const sesion = generation;
+        const motivo = await pedirMotivoPGA(p, cambio);
+
+        if (motivo === null) return;
+
+        if (sesion !== generation || !readyToEdit(p)) {
+            showOperation("La edición ya no está disponible.", true);
+            return;
+        }
+
+        command = { ...command, reason: motivo };
+    }
     const ticket = generation;
     const meta = { revision: globalThis.crypto?.randomUUID?.() || Date.now() + "-" + Math.random(), label: new Date().toLocaleString("es"), actorUid: adminUid };
     const target = { id: p.characterId, version: p.version, revision: p.revision };
@@ -164,12 +192,126 @@ function askPurify(p) {
     const extra = p.pga === 0 ? " La gema está totalmente corrompida." : "";
     if (confirm("¿Purificar a " + p.name + " sin consumir una Grief Seed?" + extra)) submit(p, { kind: "purify" });
 }
+let deletionBackupKey = null;
+
+async function backupProfile(p) {
+    deletionBackupKey = null;
+
+    if (!readyToEdit(p)) {
+        showOperation("La edición está suspendida.", true);
+        return;
+    }
+
+    try {
+        const snapshot = await getAdminBackup(
+            ref(database, "monitor/" + p.ownerUid)
+        );
+
+        const record = snapshot.val();
+
+        if (!record ||
+            record.version !== p.version ||
+            record.revision !== p.revision) {
+            showOperation("La ficha cambió. Vuelve a seleccionarla.", true);
+            return;
+        }
+
+        const data = JSON.parse(record.state);
+
+        const profile = data.profiles.find(
+            x => x.id === p.characterId
+        );
+
+        if (!profile) {
+            showOperation("Personaje no encontrado.", true);
+            return;
+        }
+
+        const backup = {
+            profiles: [profile],
+            active: profile.id
+        };
+
+        const blob = new Blob(
+            [JSON.stringify(backup, null, 2)],
+            { type: "application/json" }
+        );
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+
+        const name = p.name.replace(/[^a-zA-Z0-9_-]/g, "_");
+
+        a.href = url;
+        a.download = "Respaldo_" + name + ".json";
+
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        deletionBackupKey = JSON.stringify([
+            p.key, p.version, p.revision
+        ]);
+
+        showOperation("Respaldo generado. Comprueba tu carpeta de descargas.");
+
+    } catch (e) {
+        showOperation("No se pudo generar el respaldo.", true);
+    }
+}
+
+function askDeleteProfile(p) {
+    if (!readyToEdit(p)) {
+        showOperation("La edición está suspendida.", true);
+        return;
+    }
+
+    const key = JSON.stringify([
+        p.key, p.version, p.revision
+    ]);
+
+    if (deletionBackupKey !== key) {
+        showOperation(
+            "Debes exportar una copia actualizada antes de eliminar el personaje.",
+            true
+        );
+        return;
+    }
+
+    if (!confirm(
+        "¿Eliminar permanentemente a " + p.name +
+        "? Comprueba que has guardado su copia de seguridad. " +
+        "Esta acción no eliminará su cuenta."
+    )) return;
+
+    deletionBackupKey = null;
+
+    submit(p, { kind: "deleteProfile" });
+}
 function renderEditor(p) {
     const key = p.key + "/" + p.revision + "/" + p.version;
     editorSummary.textContent = p.editable ? p.pga + " / " + p.max + " PGA · Solo se modificará este personaje." :
         "Registro de la versión anterior · abre la ficha con el gestor actualizado antes de editarla.";
     if (editorKey !== key) {
         editorKey = key; editFields.replaceChildren();
+        const managementRow = document.createElement("div");
+        managementRow.className = "admin-row";
+
+        const backupButton = document.createElement("button");
+        backupButton.type = "button";
+        backupButton.textContent = "Exportar personaje";
+        backupButton.addEventListener("click", () => backupProfile(p));
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "admin-delete-button";
+        deleteButton.textContent = "Eliminar personaje";
+        deleteButton.addEventListener("click", () => askDeleteProfile(p));
+
+        managementRow.append(backupButton, deleteButton);
+        editFields.append(managementRow);
         const grid = el("div", "admin-grid");
         const delta = numberField("Ajuste de PGA", -99999, 99999, "");
         delta.input.placeholder = "+/− PGA";
