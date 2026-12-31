@@ -4,6 +4,16 @@ import {
     setPersistence, browserSessionPersistence, ref, get
 } from "./Firebase.js";
 
+function normalizarIdentificador(valor) {
+    const identificador = valor.trim();
+
+    if (identificador.includes("@")) {
+        return identificador;
+    }
+
+    return identificador.toLowerCase() + "@example.com";
+}
+
 const $ = id => document.getElementById(id);
 const login = $("loginView");
 const manager = $("managerView");
@@ -45,7 +55,7 @@ async function authenticate(action) {
 }
 $("loginForm").addEventListener("submit", e => {
     e.preventDefault();
-    authenticate(() => signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value));
+    authenticate(() => signInWithEmailAndPassword(auth, normalizarIdentificador($("loginEmail").value), $("loginPassword").value));
 });
 $("googleLogin").onclick = () => authenticate(() => signInWithPopup(auth, googleProvider));
 $("resetPassword").onclick = async () => {
