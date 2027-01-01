@@ -1,9 +1,11 @@
+import { instalarDescansos } from "./AdminDescansos.js";
 import { actualizarCorrupcion } from "../Corrupcion.js";
 import { get as getAdminBackup } from "../Firebase.js";
 import { pedirMotivoPGA } from "../Motivos.js";
 import { auth, database, ref, get, onValue, onAuthStateChanged, runTransaction } from "../Firebase.js";
 import { editableRecord, buildAdminRecord } from "./AdminEdicion.js";
 import { createActivityPanel } from "./AdminActividad.js";
+import { prepararPurificaciones, gemaConPurificacion } from "./AdminPurificacion.js";
 const shapes = {
     Mariposa: [
         "M50 59 C35 5 1 10 9 39 C12 54 25 59 37 64 C7 63 10 100 29 99 C43 98 48 78 50 70 C52 78 57 98 71 99 C90 100 93 63 63 64 C75 59 88 54 91 39 C99 10 65 5 50 59 Z",
@@ -116,6 +118,7 @@ function updateControls() {
     $("closeDetail").disabled = pending;
     $("detailSeeds").querySelectorAll("button").forEach(b => b.disabled = !readyToEdit(p));
     if (pending && !connected) showOperation("Sin conexión · operación pendiente de confirmación. No cierres esta pestaña.", true);
+    panelDescansos.actualizar();
 }
 function control(label, action, cls = "") {
     const b = el("button", "button" + (cls ? " " + cls : ""), label);
@@ -406,6 +409,7 @@ function gem(p, idx) {
     return svg;
 }
 function render() {
+    prepararPurificaciones(records);
     const cards = $("cards");
     cards.replaceChildren();
     let critical = 0, totalSeeds = 0, totalUses = 0;
@@ -417,7 +421,11 @@ function render() {
         card.type = "button";
         card.setAttribute("aria-pressed", String(selected === p.key));
         card.onclick = () => { if (pending) return; if (selected !== p.key) showOperation(""); selected = p.key; render(); $("details").scrollIntoView({ block: "nearest", behavior: "smooth" }); };
-        card.append(el("span", "name", p.name), gem(p, i), el("span", "amount", p.pga + " / " + p.max + " PGA"));
+        card.append(
+            el("span", "name", p.name),
+            gemaConPurificacion(p, gem(p, i)),
+            el("span", "amount", p.pga + " / " + p.max + " PGA")
+        );
         const track = el("span", "track"), fill = el("i");
         fill.style.width = (r * 100) + "%"; fill.style.background = p.color; track.append(fill); card.append(track);
         card.append(el("span", "meta" + (r <= .2 ? " danger" : ""), Math.round((1 - r) * 100) + "% corrupción · " + (!r ? "Transformada" : r <= .2 ? "Crítica" : r === 1 ? "Purificada" : "Activa")),
@@ -452,6 +460,26 @@ function fail(text) {
     adminUid = null;
     $("dashboard").hidden = true; $("connection").textContent = text; $("connection").classList.add("error");
 }
+const panelDescansos = instalarDescansos({
+    puedeIniciar: () =>
+        connected && received && !pending &&
+        !!adminUid &&
+        auth.currentUser?.uid === adminUid &&
+        !$("dashboard").hidden,
+
+    conectado: () =>
+        connected && received &&
+        !!adminUid &&
+        auth.currentUser?.uid === adminUid &&
+        !$("dashboard").hidden,
+
+    generacion: () => generation,
+
+    marcarOcupado: valor => {
+        pending = valor;
+        updateControls();
+    }
+});
 onAuthStateChanged(auth, async user => {
     let ticket = ++generation;
     listener?.(); connectionListener?.(); received = false; connected = false; records = []; globalEvents = []; selected = null; adminUid = null; pending = false; editorKey = null;

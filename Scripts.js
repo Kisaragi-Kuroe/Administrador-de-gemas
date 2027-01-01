@@ -1,5 +1,6 @@
 import { actualizarCorrupcion } from "./Corrupcion.js";
 import { iniciarSincronizacion } from "./Sincronizacion.js";
+import { crearDetectorPurificacionRemota } from "./PurificacionRemota.js";
 const shapes = {
 	Mariposa: [
 		"M50 59 C35 5 1 10 9 39 C12 54 25 59 37 64 C7 63 10 100 29 99 C43 98 48 78 50 70 C52 78 57 98 71 99 C90 100 93 63 63 64 C75 59 88 54 91 39 C99 10 65 5 50 59 Z",
@@ -858,6 +859,8 @@ const lock = (on, pending) => {
 	if ($("openAdmin")) $("openAdmin").disabled = pending;
 	$("logout").disabled = pending;
 };
+const detectarPurificacionRemota = crearDetectorPurificacionRemota();
+
 cloud = iniciarSincronizacion({
 	local: () => data,
 	hasLocal,
@@ -871,6 +874,7 @@ cloud = iniciarSincronizacion({
 			if (data.profiles.some(p => p.id === preferred)) data.active = preferred;
 			sync();
 			cacheConfirmed();
+			detectarPurificacionRemota(data, $("gem"));
 		} finally { applying = false; }
 	},
 	status: (text, error) => {
