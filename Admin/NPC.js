@@ -1,8 +1,10 @@
 // Feathers of Hope · NPC (independiente de los personajes de jugadores).
+import { formasEspeciales, alturaSombraForma, aplicarOrnamentos } from "../FormasEspeciales.js";
 import { auth, database, ref, get, onValue, onAuthStateChanged, runTransaction } from "../Firebase.js";
 import { actualizarCorrupcion } from "../Corrupcion.js";
 import { animarPurificacion } from "../Purificacion.js";
 const shapes = {
+    ...formasEspeciales,
     Mariposa: [
         "M50 59 C35 5 1 10 9 39 C12 54 25 59 37 64 C7 63 10 100 29 99 C43 98 48 78 50 70 C52 78 57 98 71 99 C90 100 93 63 63 64 C75 59 88 54 91 39 C99 10 65 5 50 59 Z",
         "M50 47 L56 64 L50 87 L44 64 Z",
@@ -94,9 +96,10 @@ function gem(p, idx) {
     const body = svgNode("path", { d: paths[0], fill: "url(#" + id + ")", "fill-rule": "evenodd", stroke: "#d4bd89", "stroke-width": "2.4", "stroke-linejoin": "round" }, g);
     body.style.filter = "drop-shadow(0 0 " + (12 * ratio) + "px " + color + ")";
     svgNode("ellipse", { cx: 34, cy: 30, rx: 8, ry: 16, fill: "white", opacity: .45 * ratio, transform: "rotate(25 34 30)", "clip-path": "url(#" + id + "-clip)" }, g);
-    const sombra = svgNode("rect", { width: 100, height: 112 * (1 - ratio), fill: "#100e17", opacity: ".96", "clip-path": "url(#" + id + "-clip)" }, g);
+    const sombra = svgNode("rect", { width: 100, height: alturaSombraForma(p.shape, ratio), fill: "#100e17", opacity: ".96", "clip-path": "url(#" + id + "-clip)" }, g);
     actualizarCorrupcion(sombra, ratio, color, { compacta: true });
     svgNode("path", { d: paths[1], fill: "none", stroke: "#f3dfb1", "stroke-width": ".8", opacity: .65 * ratio, "clip-path": "url(#" + id + "-clip)" }, g);
+    aplicarOrnamentos(p.shape, body, color);
     return svg;
 }
 

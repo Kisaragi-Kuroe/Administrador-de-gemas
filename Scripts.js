@@ -1,7 +1,9 @@
+import { formasEspeciales, alturaSombraForma, aplicarOrnamentos } from "./FormasEspeciales.js";
 import { actualizarCorrupcion } from "./Corrupcion.js";
 import { iniciarSincronizacion } from "./Sincronizacion.js";
 import { crearDetectorPurificacionRemota } from "./PurificacionRemota.js";
 const shapes = {
+	...formasEspeciales,
 	Mariposa: [
 		"M50 59 C35 5 1 10 9 39 C12 54 25 59 37 64 C7 63 10 100 29 99 C43 98 48 78 50 70 C52 78 57 98 71 99 C90 100 93 63 63 64 C75 59 88 54 91 39 C99 10 65 5 50 59 Z",
 		"M50 47 L56 64 L50 87 L44 64 Z",
@@ -339,7 +341,7 @@ function render() {
 	$("shapePath").setAttribute("d", shapes[a.shape][0]);
 	$("clipShape").setAttribute("d", shapes[a.shape][0]);
 	$("detail").setAttribute("d", shapes[a.shape][1]);
-	$("shadow").setAttribute("height", 112 * (1 - r));
+	$("shadow").setAttribute("height", alturaSombraForma(a.shape, r));
 	$("detail").setAttribute("opacity", 0.65 * r);
 	$("palette")
 		.querySelectorAll("button")
@@ -443,6 +445,8 @@ function render() {
 		a.shape === "Rombo" ? "inline" : "none";
 
 	$("romboFacets").style.opacity = r;
+
+	aplicarOrnamentos(a.shape, $("shapePath"), a.color);
 
 	updateGemTransformation(a);
 	actualizarCorrupcion($("shadow"), r, a.color);

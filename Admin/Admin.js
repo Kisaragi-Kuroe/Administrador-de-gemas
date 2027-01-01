@@ -1,3 +1,4 @@
+import { formasEspeciales, alturaSombraForma, aplicarOrnamentos } from "../FormasEspeciales.js";
 import { instalarDescansos } from "./AdminDescansos.js";
 import { actualizarCorrupcion } from "../Corrupcion.js";
 import { get as getAdminBackup } from "../Firebase.js";
@@ -7,6 +8,7 @@ import { editableRecord, buildAdminRecord } from "./AdminEdicion.js";
 import { createActivityPanel } from "./AdminActividad.js";
 import { prepararPurificaciones, gemaConPurificacion } from "./AdminPurificacion.js";
 const shapes = {
+    ...formasEspeciales,
     Mariposa: [
         "M50 59 C35 5 1 10 9 39 C12 54 25 59 37 64 C7 63 10 100 29 99 C43 98 48 78 50 70 C52 78 57 98 71 99 C90 100 93 63 63 64 C75 59 88 54 91 39 C99 10 65 5 50 59 Z",
         "M50 47 L56 64 L50 87 L44 64 Z",
@@ -396,7 +398,7 @@ function gem(p, idx) {
     svgNode("ellipse", { cx: 34, cy: 30, rx: 8, ry: 16, fill: "white", opacity: .45 * ratio, transform: "rotate(25 34 30)", "clip-path": "url(#" + id + "-clip)" }, g);
     const sombra = svgNode("rect", {
         width: 100,
-        height: 112 * (1 - ratio),
+        height: alturaSombraForma(p.shape, ratio),
         fill: "#100e17",
         opacity: ".96",
         "clip-path": "url(#" + id + "-clip)"
@@ -406,6 +408,7 @@ function gem(p, idx) {
         compacta: true
     });
     svgNode("path", { d: paths[1], fill: "none", stroke: "#f3dfb1", "stroke-width": ".8", opacity: .65 * ratio, "clip-path": "url(#" + id + "-clip)" }, g);
+    aplicarOrnamentos(p.shape, body, color);
     return svg;
 }
 function render() {
