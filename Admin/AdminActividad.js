@@ -1,3 +1,4 @@
+import { instalarHistorialGlobal } from "./AdminHistorial.js";
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const label = { PGA: "PGA", semillas: "Grief Seeds", alerta: "Alerta", ficha: "Ficha", registro: "Personaje", habilidades: "Habilidades" };
@@ -33,6 +34,7 @@ export function createActivityPanel(openCharacter) {
     section.append(header, filters, counter, rows, more);
     $("details").after(section);
     let all = [], limit = 50, currentRecords = [];
+    const historial = instalarHistorialGlobal(header, exportBtn);
     function setFilters() { limit = 50; drawRows(); }
     search.oninput = setFilters; kind.onchange = setFilters; origin.onchange = setFilters;
     function drawRows() {
@@ -53,6 +55,7 @@ export function createActivityPanel(openCharacter) {
         more.hidden = limit >= filtered.length; exportBtn.disabled = !all.length;
     }
     function drawAlerts(records, connected) {
+        historial.actualizar(connected, all.length);
         const critical = records.filter(p => p.pga / p.max <= .2).sort((a, b) => a.pga / a.max - b.pga / b.max);
         aCount.textContent = critical.length + " " + (critical.length === 1 ? "gema" : "gemas");
         aList.replaceChildren();
