@@ -498,6 +498,7 @@ onAuthStateChanged(auth, async user => {
             if (ticket !== generation) return;
             records = []; globalEvents = [];
             for (const [uid, account] of Object.entries(s.val() || {})) {
+                if (uid === adminUid) continue;
                 for (const event of Object.values(account?.activity?.entries || {})) if (event && typeof event === "object") globalEvents.push({ ...event, ownerUid: uid });
                 let source = account?.profiles || {};
                 if (typeof account?.state === "string") {
